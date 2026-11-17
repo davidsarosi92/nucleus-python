@@ -88,6 +88,7 @@ conn = nucleus.connect("file:app.db")            # directory app.db, made if mis
 conn = nucleus.connect("file:app.db?cache=64MB") # with options (cache, sync, wal)
 conn = nucleus.connect(":memory:")               # gone when closed
 conn = nucleus.connect("nucleus://nucleus:nucleus@127.0.0.1:20035/nucleus?tls=true")
+conn = nucleus.connect("/tmp/nucleus.sock")      # a server's Unix socket (nucleus server --socket)
 
 with nucleus.Database(":memory:") as db:         # several sessions on one
     a, b = db.connect(), db.connect(user="app")
@@ -125,6 +126,6 @@ A sealed table's rows whose key their user holds: `db.present_subject_key(subjec
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  The embedded edition's library in the wheel is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/4162379b6e72a343aca9e571f1b81e836c1cd55c/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/bb69940236c55aa00e6c228f87f67b90a8e64684/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
