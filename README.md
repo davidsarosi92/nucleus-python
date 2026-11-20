@@ -55,8 +55,9 @@ own layout; a `vector` column a `fixed_size_list<float32>`, and in
 numpy, pyarrow, pandas and polars are optional — needed only by what
 uses them.  Bulk load, the other way: `conn.load("t", df)` — a
 DataFrame, an Arrow table, a dict of columns or rows, sent as columnar
-batches in one `COPY` (numpy numbers, dates and timestamps without a
-Python object per value) — and `conn.copy("COPY t FROM STDIN WITH
+batches in one `COPY` (numpy numbers, dates, timestamps and float32
+vectors — a 2-D array or a list of 1-D ones — without a Python object
+per value) — and `conn.copy("COPY t FROM STDIN WITH
 (FORMAT csv)", open("t.csv", "rb"))` for text or CSV.  Many
 statements in one round trip: `conn.pipeline([(sql, params), …])` (each
 one's `Result`, or its `Error` in its place); one statement for many
@@ -126,6 +127,6 @@ A sealed table's rows whose key their user holds: `db.present_subject_key(subjec
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  The embedded edition's library in the wheel is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/bb69940236c55aa00e6c228f87f67b90a8e64684/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/82c20b783b29ae40ab10d4f9d3b7ff01c4c5dcff/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
