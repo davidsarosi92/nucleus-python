@@ -39,7 +39,9 @@ version 4: the password is proved by SCRAM-SHA-256, never sent.  TLS:
 a client certificate; `token=` for an identity token instead of the
 password.
 Errors are `nucleus.Error` subclasses with `.code` (SQLSTATE) and `.hint`
-(what to do about it, or `None`).  Large results stream (protocol version
+(what to do about it, or `None`); a value Python cannot hold — a date or
+timestamp before year 1 or past 9999 — is a `DataError` (`22008`), the
+connection ready for the next query.  Large results stream (protocol version
 6): `with conn.stream(sql, params, fetch=1000) as rows: for row in rows:`
 reads them as they arrive, the server sending a batch at a time and
 waiting until it is read; closing early stops the statement, and a DB-API
@@ -127,6 +129,6 @@ A sealed table's rows whose key their user holds: `db.present_subject_key(subjec
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  The embedded edition's library in the wheel is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/82c20b783b29ae40ab10d4f9d3b7ff01c4c5dcff/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/59fff9f9b6717db5ff5f9a983b1581b97df9e62d/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
