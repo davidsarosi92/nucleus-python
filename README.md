@@ -129,6 +129,6 @@ A sealed table's rows whose key their user holds: `db.present_subject_key(subjec
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  The embedded edition's library in the wheel is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/59fff9f9b6717db5ff5f9a983b1581b97df9e62d/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/33874f678db73ecc5784e229942f1e0ee7695781/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
