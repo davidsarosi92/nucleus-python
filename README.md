@@ -180,9 +180,22 @@ jobs.process(work, limit=10)            # tasks finished
 jobs.fail(task, "timeout")              # finish(task) / fail(...): "retry" | "dead"
 ```
 
+## Live queries
+
+A query's result kept as the commits change it (nucleus DOCS.md §8.47):
+
+```python
+with conn.subscribe("SELECT id, title FROM tasks WHERE done = $1", [False]) as s:
+    print(s.rows)                       # the result now
+    while True:
+        for diff, row in s.changes(30000):   # waits up to 30 s for a change
+            print(diff, row)            # +1 came, -1 went (an update: both)
+        render(s.rows)                  # kept on this side
+```
+
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  The embedded edition's library in the wheel is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/377ee0c80898d4e55a8a55d7ac87ad6f41ec7e6a/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/6a402378457d0d776dce0817c5d6ff37cff3cd22/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
