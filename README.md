@@ -193,9 +193,24 @@ with conn.subscribe("SELECT id, title FROM tasks WHERE done = $1", [False]) as s
         render(s.rows)                  # kept on this side
 ```
 
+## Sync
+
+A database in the process as a device that holds a server's rows and
+writes them offline (nucleus DOCS.md §8.48):
+
+```python
+device = nucleus.connect("file:app.db")
+server = nucleus.connect("nucleus://user:pw@host/db")
+device.execute("SYNC SHAPE mine AS SELECT * FROM todos WHERE list = 1")
+device.sync(server)                  # one round; wait_ms=30000 waits for a change
+device.execute("UPDATE todos SET done = true WHERE id = 1")   # offline too
+device.sync_settle(server)           # rounds until nothing is left to send
+device.query("SELECT * FROM nc_sync_refused")  # what the server refused
+```
+
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  The embedded edition's library in the wheel is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/6a402378457d0d776dce0817c5d6ff37cff3cd22/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/3b654833c34e33ccfb8741820e069d9e77677252/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
